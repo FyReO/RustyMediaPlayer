@@ -1,0 +1,5 @@
+target/
+dist/
+mpv/
+*.dll
+*.exe

@@ -1,0 +1,61 @@
+name: Build and release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the version
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") { throw "Tag $env:GITHUB_REF_NAME does not match Cargo.toml version $v" }
+          "VERSION=$v" >> $env:GITHUB_ENV
+
+      - name: Make rc.exe available (for the .exe icon)
+        shell: pwsh
+        run: |
+          $rc = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\rc.exe" | Sort-Object FullName | Select-Object -Last 1
+          $rc.DirectoryName >> $env:GITHUB_PATH
+
+      - name: Download libmpv
+        shell: pwsh
+        run: |
+          gh release download --repo shinchiro/mpv-winbuild-cmake --pattern "mpv-dev-x86_64-[0-9]*.7z" --dir mpv
+          $archive = Get-ChildItem mpv\*.7z | Select-Object -First 1
+          7z x $archive.FullName -ompv\x
+          Copy-Item mpv\x\libmpv-2.dll .
+          "MPV_ARCHIVE=$($archive.Name)" >> $env:GITHUB_ENV
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DVersion=$env:VERSION" installer\setup.iss
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed" }
+          $hash = (Get-FileHash dist\RustyMediaPlayer-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          Set-Content dist\version.txt "$env:VERSION`n$hash"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RustyMediaPlayer-Setup
+          path: dist/
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          gh release create $env:GITHUB_REF_NAME dist\RustyMediaPlayer-Setup.exe dist\version.txt --title "RustyMediaPlayer $env:VERSION" --generate-notes --notes "Download RustyMediaPlayer-Setup.exe and run it.`n`nIncludes libmpv from shinchiro/mpv-winbuild-cmake ($env:MPV_ARCHIVE)."
