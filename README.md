@@ -14,8 +14,11 @@ Written in Rust, powered by mpv.
 
 [![Download for Windows](https://img.shields.io/badge/Download_for_Windows-f5821f?style=for-the-badge)](https://github.com/FyReO/RustyMediaPlayer/releases/latest/download/RustyMediaPlayer-Setup.exe)
 
-</div>
+<br>
 
+<img src="docs/player.png" width="900" alt="RustyMediaPlayer playing a video">
+
+</div>
 
 | **Simple to use** | **Edit without another app** | **Stays out of the way** |
 |---|---|---|
@@ -39,6 +42,13 @@ Written in Rust, powered by mpv.
 - Dark glass, light glass or solid black themes, with your own accent colour
 - Rebindable keyboard shortcuts
 
+## Editor
+
+Trim and crop right in the player, no separate app needed.
+
+<p align="center">
+  <img src="docs/editor.png" width="900" alt="Trimming a video in RustyMediaPlayer">
+</p>
 
 ## Install
 
@@ -69,7 +79,9 @@ Requires 64-bit Windows 10 (1809) or later.
 
 The installed app checks this repository's releases when it starts and verifies each download against its published checksum. Turn this off, or check by hand, in **Settings**. The app has no telemetry. Settings are stored in `%APPDATA%\RustyMediaPlayer`.
 
-## Build from source
+## Build from source (developers only)
+
+**You don't need this to use the app.** Just [download the installer](#install).
 
 1. Install [Rust](https://rustup.rs) with the Visual Studio C++ build tools.
 2. Run `cargo build --release`.
