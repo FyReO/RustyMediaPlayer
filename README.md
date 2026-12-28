@@ -42,7 +42,7 @@ Written in Rust, powered by mpv.
 
 ## Install
 
-1. [Download RustyMediaPlayer-Setup.exe](https://github.com/YOURNAME/RustyMediaPlayer/releases/latest/download/RustyMediaPlayer-Setup.exe) and run it. No administrator password is needed.
+1. [Download RustyMediaPlayer-Setup.exe](https://github.com/FyReO/RustyMediaPlayer/releases/latest/download/RustyMediaPlayer-Setup.exe) and run it. No administrator password is needed.
 2. To open videos with it by default, tick the option on the installer's last page and choose RustyMediaPlayer in Windows Settings.
 
 > [!NOTE]
@@ -77,7 +77,7 @@ The installed app checks this repository's releases when it starts and verifies 
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Please [open an issue](https://github.com/YOURNAME/RustyMediaPlayer/issues) and include your Windows version and the steps to reproduce the problem.
+Bug reports and pull requests are welcome. Please [open an issue](https://github.com/FyReO/RustyMediaPlayer/issues) and include your Windows version and the steps to reproduce the problem.
 
 ## License
 
