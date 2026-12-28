@@ -150,6 +150,8 @@ impl eframe::App for Player {
         if let Ok(m) = &self.mpv { m.pump(); }
         if self.frames != u32::MAX {
             self.frames += 1;
+            // open filling the screen; set again here in case the hidden window dropped it
+            if self.frames == 1 { ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(true)); }
             let ready = !self.loaded || self.mpv.as_ref().is_ok_and(|m| m.get("dwidth") > 0.0);
             if (self.frames > 3 && ready) || self.started.elapsed() > Duration::from_millis(700) {
                 menu::reveal();
@@ -413,7 +415,7 @@ fn main() -> eframe::Result {
     // One window by default: hand the file to the player that is already open.
     if menu::hand_over(file.as_deref().map(std::path::Path::new), saved.multi) { return Ok(()); }
     let mut viewport = egui::ViewportBuilder::default().with_inner_size([1100.0, 650.0]).with_min_inner_size([640.0, 360.0])
-        .with_drag_and_drop(true).with_icon(egui::IconData { rgba: include_bytes!("../icon.rgba").to_vec(), width: 64, height: 64 }).with_maximized(saved.max);
+        .with_drag_and_drop(true).with_icon(egui::IconData { rgba: include_bytes!("../icon.rgba").to_vec(), width: 64, height: 64 }).with_maximized(true);
     if let Some([x, y, w, h]) = saved.win {
         viewport = viewport.with_inner_size([w, h]);
         if menu::on_screen(x + 100.0, y + 20.0) { viewport = viewport.with_position([x, y]); }
