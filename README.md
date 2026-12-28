@@ -16,9 +16,6 @@ Written in Rust, powered by mpv.
 
 </div>
 
-<!-- Add a screenshot: save it as docs/player.png, then remove this comment's markers.
-![RustyMediaPlayer playing a video](docs/player.png)
--->
 
 | **Simple to use** | **Edit without another app** | **Stays out of the way** |
 |---|---|---|
@@ -42,10 +39,6 @@ Written in Rust, powered by mpv.
 - Dark glass, light glass or solid black themes, with your own accent colour
 - Rebindable keyboard shortcuts
 
-<!-- Add a screenshot of the editor: save it as docs/editor.png, then remove this comment's markers.
-## Editor
-![Trimming a video](docs/editor.png)
--->
 
 ## Install
 
