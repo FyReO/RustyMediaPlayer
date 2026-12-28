@@ -99,7 +99,7 @@ impl Player {
     /// One entry point for keys and buttons; numbers match settings::KEYS.
     fn act(&mut self, i: usize, m: &mpv::Mpv, full: &mut bool) {
         match i {
-            0 => m.command(&["cycle", "pause"]),
+            0 => m.play_pause(),
             1 => m.command(&["seek", "-5"]),
             2 => m.command(&["seek", "5"]),
             3 => self.volume_to(self.volume + 5.0, m),
@@ -394,7 +394,7 @@ impl eframe::App for Player {
                 self.note = format!("Exporting to {mb} MB…");
             }
         }
-        if toggle { mpv.command(&["cycle", "pause"]); }
+        if toggle { mpv.play_pause(); }
         menu::show(!full);
         if full != was_full { ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(full)); }
         if open { self.pick(); }

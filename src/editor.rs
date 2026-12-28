@@ -194,7 +194,7 @@ impl Editor {
         let len = len.max(0.1);
         ui.horizontal(|ui| {
             ui.set_height(64.0);
-            if button(ui, if paused { "▶" } else { "⏸" }, vec2(44.0, 44.0), fill, ink, None) { mpv.command(&["cycle", "pause"]); }
+            if button(ui, if paused { "▶" } else { "⏸" }, vec2(44.0, 44.0), fill, ink, None) { mpv.play_pause(); }
             let (area, _) = ui.allocate_exact_size(vec2(ui.available_width() - 6.0, 62.0), Sense::hover());
             let strip = area.shrink2(vec2(18.0, 4.0));
             let x = |t: f64| strip.left() + (t / len) as f32 * strip.width();

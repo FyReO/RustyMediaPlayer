@@ -60,7 +60,7 @@ impl Mpv {
             f!(m.lib, b"mpv_set_wakeup_callback\0", unsafe extern "C" fn(P, unsafe extern "C" fn(P), P))(h, wake, Box::into_raw(Box::new(egui)) as P);
             let observe = f!(m.lib, b"mpv_observe_property\0", unsafe extern "C" fn(P, u64, *const c_char, c_int) -> c_int);
             for name in [c"time-pos", c"duration", c"dwidth", c"dheight", c"video-params/rotate", c"speed"] { observe(h, 0, name.as_ptr(), 5); }
-            for name in [c"pause", c"mute"] { observe(h, 0, name.as_ptr(), 3); }
+            for name in [c"pause", c"mute", c"eof-reached"] { observe(h, 0, name.as_ptr(), 3); }
             Ok(m)
         }
     }
@@ -91,6 +91,15 @@ impl Mpv {
     pub fn get(&self, name: &str) -> f64 { self.state.lock().unwrap().props.get(name).copied().unwrap_or(0.0) }
     pub fn flag(&self, name: &str) -> bool { self.get(name) != 0.0 }
 
+    /// Play / pause; at the end of a video, starts it again from the top.
+    pub fn play_pause(&self) {
+        if self.flag("eof-reached") {
+            self.command(&["seek", "0", "absolute"]);
+            self.command(&["set", "pause", "no"]);
+        } else {
+            self.command(&["cycle", "pause"]);
+        }
+    }
     /// Only the newest target is sent, once the previous seek has produced its frame.
     pub fn scrub(&self, t: f64) {
         self.state.lock().unwrap().pending = Some(t);

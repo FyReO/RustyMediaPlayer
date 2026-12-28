@@ -12,7 +12,6 @@ DefaultDirName={localappdata}\Programs\RustyMediaPlayer
 PrivilegesRequired=lowest
 DisableProgramGroupPage=yes
 DisableWelcomePage=no
-LicenseFile=..\LICENSE
 SetupIconFile=..\icon.ico
 UninstallDisplayIcon={app}\{#Exe}
 WizardStyle=modern
@@ -26,6 +25,9 @@ Compression=lzma2
 SolidCompression=yes
 OutputDir=..\dist
 OutputBaseFilename=RustyMediaPlayer-Setup
+
+[Messages]
+WelcomeLabel2=This will install [name/ver] on your computer.%n%nClick Next to continue.
 
 [Tasks]
 Name: "openwith"; Description: "Add RustyMediaPlayer to ""Open with"" and Default apps"; GroupDescription: "Video files:"
@@ -42,7 +44,6 @@ Name: "{autodesktop}\RustyMediaPlayer"; Filename: "{app}\{#Exe}"; Tasks: desktop
 
 [Run]
 Filename: "ms-settings:defaultapps?registeredAppUser=RustyMediaPlayer"; Description: "Choose RustyMediaPlayer as my default video player (opens Windows Settings)"; Flags: postinstall shellexec skipifsilent unchecked; Tasks: openwith
-Filename: "{app}\{#Exe}"; Description: "Start RustyMediaPlayer"; Flags: postinstall nowait skipifsilent
 Filename: "{app}\{#Exe}"; Flags: nowait; Check: Relaunch
 
 [Code]
