@@ -46,8 +46,16 @@ Written in Rust, powered by mpv.
 
 Trim and crop right in the player, no separate app needed.
 
+### Trim
+
 <p align="center">
   <img src="docs/editor.png" width="900" alt="Trimming a video in RustyMediaPlayer">
+</p>
+
+### Crop
+
+<p align="center">
+  <img src="docs/crop.png" width="900" alt="Cropping a video in RustyMediaPlayer">
 </p>
 
 ## Install
