@@ -27,7 +27,7 @@ OutputDir=..\dist
 OutputBaseFilename=RustyMediaPlayer-Setup
 
 [Messages]
-WelcomeLabel2=This will install [name/ver] on your computer.%n%nClick Next to continue.
+WelcomeLabel2=This will install [name/ver] on your computer.
 
 [Tasks]
 Name: "openwith"; Description: "Add RustyMediaPlayer to ""Open with"" and Default apps"; GroupDescription: "Video files:"
