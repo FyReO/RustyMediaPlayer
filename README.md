@@ -7,12 +7,12 @@
 **A lightweight video player for Windows that can trim and crop too.**<br>
 Written in Rust, powered by mpv.
 
-[![Latest release](https://img.shields.io/github/v/release/YOURNAME/RustyMediaPlayer?color=f5821f)](https://github.com/YOURNAME/RustyMediaPlayer/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/YOURNAME/RustyMediaPlayer/total?color=f5821f)](https://github.com/YOURNAME/RustyMediaPlayer/releases)
+[![Latest release](https://img.shields.io/github/v/release/FyReO/RustyMediaPlayer?color=f5821f)](https://github.com/FyReO/RustyMediaPlayer/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/FyReO/RustyMediaPlayer/total?color=f5821f)](https://github.com/FyReO/RustyMediaPlayer/releases)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-3d3d44)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-3d3d44)](LICENSE)
 
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-f5821f?style=for-the-badge)](https://github.com/YOURNAME/RustyMediaPlayer/releases/latest/download/RustyMediaPlayer-Setup.exe)
+[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-f5821f?style=for-the-badge)](https://github.com/FyReO/RustyMediaPlayer/releases/latest/download/RustyMediaPlayer-Setup.exe)
 
 </div>
 
